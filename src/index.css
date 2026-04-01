@@ -1,0 +1,212 @@
+/* Reset */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Page background */
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+
+  background: linear-gradient(
+    135deg,
+    #74ebd5,
+    #9face6
+  );
+
+  min-height: 100vh;
+
+  display: flex;
+  justify-content: center;
+}
+
+/* Main container */
+
+#root {
+  width: 100%;
+  max-width: 1100px;
+  padding: 30px;
+}
+
+/* Title */
+
+h1 {
+  text-align: center;
+
+  color: white;
+
+  margin-bottom: 25px;
+
+  font-size: 2.5rem;
+
+  letter-spacing: 1px;
+
+  text-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+/* Search form */
+
+form {
+  display: flex;
+
+  gap: 10px;
+
+  margin-bottom: 25px;
+}
+
+/* Input */
+
+input {
+  flex: 1;
+
+  padding: 12px;
+
+  border-radius: 8px;
+
+  border: none;
+
+  font-size: 16px;
+
+  outline: none;
+
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+/* Button */
+
+button {
+  padding: 12px 18px;
+
+  border: none;
+
+  border-radius: 8px;
+
+  background: #ff7a18;
+
+  color: white;
+
+  font-size: 16px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  background: #ff5200;
+
+  transform: scale(1.05);
+}
+
+/* Grid layout */
+
+.food-list {
+  display: grid;
+
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(250px, 1fr)
+  );
+
+  gap: 20px;
+}
+
+/* Food card */
+
+.food-card {
+  background: white;
+
+  border-radius: 12px;
+
+  padding: 18px;
+
+  text-align: center;
+
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+
+  transition: transform 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+/* Hover animation */
+
+.food-card:hover {
+  transform: translateY(-8px) scale(1.02);
+
+  box-shadow: 0 15px 25px rgba(0,0,0,0.3);
+}
+
+/* Image */
+
+.food-card img {
+  width: 100px;
+
+  height: auto;
+
+  margin: 12px 0;
+
+  border-radius: 8px;
+}
+
+/* Product name */
+
+.food-card h2 {
+  font-size: 18px;
+
+  margin-bottom: 8px;
+
+  color: #333;
+}
+
+/* Text */
+
+.food-card p {
+  margin: 4px 0;
+
+  color: #555;
+
+  font-size: 14px;
+}
+
+/* Messages */
+
+/* Messages */
+
+p {
+  text-align: center;
+
+  font-size: 16px;
+
+  color: white;
+
+  margin-top: 15px;
+
+  background: rgba(0,0,0,0.15);
+
+  padding: 10px;
+
+  border-radius: 8px;
+
+  width: fit-content;
+
+  margin-left: auto;
+  margin-right: auto;
+}
+/* Glass container */
+
+#root {
+  background: rgba(255, 255, 255, 0.15);
+
+  backdrop-filter: blur(10px);
+
+  border-radius: 16px;
+
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+
+  min-height: 90vh;
+}
