@@ -1,212 +1,262 @@
-/* Reset */
+/* GOOGLE FONT */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
 
+/* RESET */
 * {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
 }
 
-/* Page background */
-
+/* BACKGROUND */
 body {
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-
-  background: linear-gradient(
-    135deg,
-    #74ebd5,
-    #9face6
-  );
-
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #1e1e2f, #3a3a7c, #6a5acd);
+  background-size: 300% 300%;
+  animation: gradientFlow 10s ease infinite;
   min-height: 100vh;
-
-  display: flex;
-  justify-content: center;
-}
-
-/* Main container */
-
-#root {
-  width: 100%;
-  max-width: 1100px;
-  padding: 30px;
-}
-
-/* Title */
-
-h1 {
-  text-align: center;
-
   color: white;
-
-  margin-bottom: 25px;
-
-  font-size: 2.5rem;
-
-  letter-spacing: 1px;
-
-  text-shadow: 0 2px 6px rgba(0,0,0,0.2);
 }
 
-/* Search form */
+/* ANIMATED GRADIENT */
+@keyframes gradientFlow {
+  0% { background-position: 0% }
+  50% { background-position: 100% }
+  100% { background-position: 0% }
+}
 
+/* ROOT */
+#root {
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px;
+}
+
+/* GLASS NAVBAR */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 15px 25px;
+  border-radius: 18px;
+
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+  margin-bottom: 25px;
+}
+
+/* NAV LINKS */
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: 500;
+  position: relative;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #ffb347;
+}
+
+nav a.active::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background: #ffb347;
+  bottom: -5px;
+  left: 0;
+}
+
+/* PAGE GLASS */
+.page {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(20px);
+
+  border-radius: 20px;
+  padding: 25px;
+
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+}
+
+/* SEARCH */
 form {
   display: flex;
-
   gap: 10px;
-
-  margin-bottom: 25px;
+  margin: 20px 0;
 }
 
-/* Input */
-
+/* INPUT */
 input {
   flex: 1;
-
-  padding: 12px;
-
-  border-radius: 8px;
-
+  padding: 12px 15px;
+  border-radius: 12px;
   border: none;
 
-  font-size: 16px;
-
-  outline: none;
-
-  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  background: rgba(255,255,255,0.15);
+  color: white;
 }
 
-/* Button */
+input::placeholder {
+  color: #ddd;
+}
 
+/* BUTTON */
 button {
-  padding: 12px 18px;
-
+  background: linear-gradient(135deg, #ff7a18, #ff5200);
   border: none;
-
-  border-radius: 8px;
-
-  background: #ff7a18;
-
+  padding: 12px 18px;
+  border-radius: 12px;
   color: white;
-
-  font-size: 16px;
-
-  font-weight: bold;
-
+  font-weight: 600;
   cursor: pointer;
 
-  transition: all 0.2s ease;
+  transition: all 0.3s ease;
 }
 
 button:hover {
-  background: #ff5200;
-
-  transform: scale(1.05);
+  transform: scale(1.08);
+  box-shadow: 0 0 15px #ff7a18;
 }
 
-/* Grid layout */
-
+/* GRID */
 .food-list {
   display: grid;
-
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(250px, 1fr)
-  );
-
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 20px;
 }
 
-/* Food card */
-
+/* GLASS CARD */
 .food-card {
-  background: white;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(15px);
 
-  border-radius: 12px;
-
+  border-radius: 18px;
   padding: 18px;
-
   text-align: center;
 
-  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-
-  transition: transform 0.2s ease,
-              box-shadow 0.2s ease;
+  transition: all 0.3s ease;
+  cursor: pointer;
 }
 
-/* Hover animation */
-
+/* CARD HOVER MAGIC */
 .food-card:hover {
-  transform: translateY(-8px) scale(1.02);
-
-  box-shadow: 0 15px 25px rgba(0,0,0,0.3);
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
 }
 
-/* Image */
-
+/* IMAGE */
 .food-card img {
   width: 100px;
-
-  height: auto;
-
-  margin: 12px 0;
-
-  border-radius: 8px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin: 10px 0;
 }
 
-/* Product name */
-
-.food-card h2 {
-  font-size: 18px;
-
-  margin-bottom: 8px;
-
-  color: #333;
+/* TEXT */
+.food-card h3 {
+  font-size: 16px;
 }
-
-/* Text */
 
 .food-card p {
-  margin: 4px 0;
-
-  color: #555;
-
+  color: #ddd;
   font-size: 14px;
 }
 
-/* Messages */
+/* DETAIL PAGE */
+.detail-page {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(20px);
 
-/* Messages */
+  padding: 30px;
+  border-radius: 20px;
 
-p {
-  text-align: center;
-
-  font-size: 16px;
-
-  color: white;
-
-  margin-top: 15px;
-
-  background: rgba(0,0,0,0.15);
-
-  padding: 10px;
-
-  border-radius: 8px;
-
-  width: fit-content;
-
-  margin-left: auto;
-  margin-right: auto;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
 }
-/* Glass container */
 
-#root {
-  background: rgba(255, 255, 255, 0.15);
+/* DETAIL IMAGE */
+.detail-page img {
+  display: block;
+  margin: 20px auto;
+  border-radius: 12px;
+}
 
-  backdrop-filter: blur(10px);
+/* ERROR */
+.error-message {
+  background: rgba(255, 0, 0, 0.2);
+  padding: 10px;
+  border-radius: 10px;
+}
 
-  border-radius: 16px;
+/* VALIDATION */
+.validation-error {
+  color: #ff7a7a;
+  font-size: 14px;
+}
 
-  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+/* BADGE */
+.badge {
+  background: #ff3b3b;
+  padding: 4px 8px;
+  border-radius: 50%;
+  margin-left: 6px;
+}
+.page {
+  animation: fadeIn 0.6s ease;
+}
 
-  min-height: 90vh;
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* FLOATING ORBS */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  filter: blur(120px);
+  z-index: -1;
+}
+
+body::before {
+  background: #ff7a18;
+  top: 10%;
+  left: 10%;
+  animation: float1 8s infinite alternate;
+}
+
+body::after {
+  background: #00c6ff;
+  bottom: 10%;
+  right: 10%;
+  animation: float2 10s infinite alternate;
+}
+
+@keyframes float1 {
+  from { transform: translateY(0px); }
+  to { transform: translateY(60px); }
+}
+
+@keyframes float2 {
+  from { transform: translateY(0px); }
+  to { transform: translateY(-60px); }
+}
+.food-card:hover {
+  box-shadow: 
+    0 0 20px rgba(255, 122, 24, 0.6),
+    0 0 40px rgba(255, 82, 0, 0.4);
 }
